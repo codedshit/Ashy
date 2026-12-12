@@ -695,21 +695,6 @@ body.has-bg-video #bg-tint{ background:rgba(6,6,7,.6); }
 #animeViewAllIcon.open{ transform:rotate(180deg); }
 
 /* AUDIO PANEL */
-.lfm-stat-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:16px 20px; }
-@media (min-width:480px){ .lfm-stat-grid{ grid-template-columns:repeat(4,1fr); } }
-.lfm-stat{ display:flex; flex-direction:column; gap:2px; }
-.lfm-stat-val{ font-family:var(--font-accent); font-size:20px; color:var(--ink); }
-.lfm-stat-label{ font-family:var(--font-accent); font-size:10px; letter-spacing:1.2px; text-transform:uppercase; color:var(--ink-faint); }
-.lfm-hero{ display:flex; align-items:center; gap:16px; margin-bottom:22px; }
-.lfm-art-wrap{ position:relative; width:70px; height:70px; border-radius:var(--radius-sm); overflow:hidden; box-shadow:var(--shadow-sm); flex-shrink:0; border:1px solid var(--line); }
-.lfm-art{ width:100%; height:100%; object-fit:cover; }
-.lfm-text{ flex:1; min-width:0; }
-.lfm-track-row{ display:flex; align-items:center; gap:8px; }
-.lfm-track{ font-family:var(--font-accent); font-size:17px; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.lfm-live-dot{ width:6px; height:6px; border-radius:50%; background:var(--green-strong); flex-shrink:0; display:none; }
-.lfm-live-dot.active{ display:block; }
-.lfm-artist{ font-size:13px; color:var(--ink-soft); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.lfm-status{ font-family:var(--font-accent); font-size:11px; color:var(--ink-faint); margin-top:4px; letter-spacing:.4px; }
 
 .section-label{ font-family:var(--font-accent); font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--ink-faint); margin-bottom:10px; }
 .recent-row{ display:flex; align-items:center; gap:12px; padding:9px 0; border-bottom:1px solid var(--line); }
@@ -1289,6 +1274,39 @@ button,a{ touch-action:manipulation; }
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
     .card, .site-nav, .dc-card{ background:rgba(14,4,8,.55); }
 }
+
+/* PROFILE CARD: live activity (from Lanyard) */
+.pc-activity{
+    display:flex; align-items:center; gap:12px; width:100%; max-width:300px; text-align:left;
+    padding:10px 12px; border-radius:16px;
+    background:rgba(255,255,255,.035); border:1px solid rgba(255,255,255,.09);
+    backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+    animation:pcActIn .45s cubic-bezier(.16,1,.3,1);
+}
+.pc-activity[hidden]{ display:none; }
+@keyframes pcActIn{ from{ opacity:0; transform:translateY(6px); } to{ opacity:1; transform:none; } }
+.pc-act-icon{
+    width:36px; height:36px; flex:0 0 36px; border-radius:12px; display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(140deg, rgba(255,59,82,.26), rgba(110,0,20,.16)); border:1px solid rgba(255,99,118,.20);
+    color:var(--accent-strong); font-size:14px;
+}
+.pc-act-text{ display:flex; flex-direction:column; min-width:0; flex:1; }
+.pc-act-label{ font-family:var(--font-accent); font-size:10px; letter-spacing:1.2px; text-transform:uppercase; color:var(--accent-strong); }
+.pc-act-title{ font-family:var(--font-accent); font-size:14px; color:var(--ink); margin-top:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.pc-act-detail{ font-size:12px; color:var(--ink-soft); margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.pc-act-detail:empty, .pc-act-title:empty{ display:none; }
+@media (prefers-reduced-motion:reduce){ .pc-activity{ animation:none; } }
+
+/* STATUS TAB: Discord-style profile card, black top, #0024ff bottom */
+.card.dc-card{
+    background:linear-gradient(180deg, #000000 0%, #000000 44%, #0024ff 100%);
+    border:1px solid rgba(0,36,255,.35);
+    box-shadow:0 26px 60px -34px rgba(0,36,255,.55), inset 0 1px 0 rgba(255,255,255,.06);
+}
+.card.dc-card .dc-body{ background:transparent; }
+.card.dc-card .dc-avatar-wrap{ background:#000000; backdrop-filter:none; -webkit-backdrop-filter:none; }
+.card.dc-card .dc-avatar-wrap .st-hero-dot{ border-color:#000000; }
+.card.dc-card .dc-banner-wrap{ background:#000000; }
 </style>
 
 </head>
@@ -1342,6 +1360,15 @@ button,a{ touch-action:manipulation; }
                                                 <p class="tagline"><span id="taglineText"></span><span class="tagline-cursor" aria-hidden="true">|</span></p>
 
                 
+
+                <div class="pc-activity" id="pcActivity" hidden>
+                    <span class="pc-act-icon"><i class="fas fa-headphones" id="pcActIcon"></i></span>
+                    <span class="pc-act-text">
+                        <span class="pc-act-label" id="pcActLabel"></span>
+                        <span class="pc-act-title" id="pcActTitle"></span>
+                        <span class="pc-act-detail" id="pcActDetail"></span>
+                    </span>
+                </div>
 
                 <div class="mini-chip-row">
                     <button class="mini-chip clickable" id="shareChip" onclick="shareProfile()"><i class="fas fa-link"></i> share</button>
@@ -1447,7 +1474,7 @@ button,a{ touch-action:manipulation; }
                         <div class="panel-card card dc-card reveal-on-scroll" data-reveal-index="0">
                             <div class="dc-banner-wrap">
                                 <img id="dcBanner" class="dc-banner" alt="Discord profile banner"
-                                     src="https://cdn.discordapp.com/banners/1438183731558092911/a_3a808637fcaf66708eed47374e848c0e.gif?size=600"
+                                     src="https://cdn.discordapp.com/banners/1438183731558092911/a_df5c47d25003e8c776b0a2a5ce40e488.webp?size=480&amp;animated=true"
                                      onerror="this.style.display='none';">
                             </div>
 
@@ -1578,16 +1605,6 @@ button,a{ touch-action:manipulation; }
 
                     <div class="tab-panel" id="tab-music">
 
-                        <div class="now-playing-banner" id="nowPlayingBanner" style="text-align:center; padding:12px 0; margin-bottom:12px; border-radius:var(--radius-md); background:var(--panel-strong); border:1px solid var(--glass-border); backdrop-filter:blur(var(--panel-blur)) saturate(120%); -webkit-backdrop-filter:blur(var(--panel-blur)) saturate(120%); display:none;">
-                            <div style="display:flex; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap;">
-                                <img id="nowPlayingCover" class="now-cover" src="https://lastfm.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png" alt="Now playing" style="width:48px; height:48px; border-radius:6px; object-fit:cover;">
-                                <div style="text-align:left;">
-                                    <div id="nowPlayingTitle" style="font-family:var(--font-accent); font-size:14px; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"></div>
-                                    <div id="nowPlayingArtist" style="font-size:12px; color:var(--ink-faint); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"></div>
-                                </div>
-                            </div>
-                        </div>
-
                         <div class="panel-card card reveal-on-scroll" data-reveal-index="0" id="playlistCard">
                             <div class="panel-eyebrow"><i class="fas fa-shuffle"></i> playlist</div>
 
@@ -1595,7 +1612,7 @@ button,a{ touch-action:manipulation; }
 
                             <div class="player-widget" id="playerWidget">
                                 <div class="player-cover-wrap">
-                                    <img id="playerCover" class="player-cover" src="https://lastfm.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png" alt="Cover art">
+                                    <img id="playerCover" class="player-cover" src="pfp.jpg" alt="Cover art">
                                 </div>
                                 <div class="player-info">
                                     <div class="player-title" id="playerTitle">no tracks yet</div>
@@ -1649,39 +1666,7 @@ button,a{ touch-action:manipulation; }
                             <audio id="playerAudioB" preload="metadata" crossorigin="anonymous"></audio>
                         </div>
 
-                        <div class="panel-card card reveal-on-scroll" data-reveal-index="0">
-                            <div class="panel-eyebrow"><i class="fab fa-lastfm"></i> last.fm stats</div>
-                            <div class="lfm-stat-grid">
-                                <div class="lfm-stat"><span class="lfm-stat-val" id="lfmStatScrobbles">&mdash;</span><span class="lfm-stat-label">Scrobbles</span></div>
-                                <div class="lfm-stat"><span class="lfm-stat-val" id="lfmStatArtists">&mdash;</span><span class="lfm-stat-label">Artists</span></div>
-                                <div class="lfm-stat"><span class="lfm-stat-val" id="lfmStatMonth">&mdash;</span><span class="lfm-stat-label">This Month</span></div>
-                                <div class="lfm-stat"><span class="lfm-stat-val" id="lfmStatYear">&mdash;</span><span class="lfm-stat-label">This Year</span></div>
-                            </div>
-                        </div>
-
-                        <div class="panel-card card reveal-on-scroll" data-reveal-index="1">
-                            <div class="panel-eyebrow"><i class="fab fa-lastfm"></i> now playing</div>
-                            <div class="lfm-hero">
-                                <div class="lfm-art-wrap">
-                                    <img class="lfm-art" id="lfm-art" src="https://lastfm.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png" alt="Album art">
-                                </div>
-                                <div class="lfm-text">
-                                    <div class="lfm-track-row">
-                                        <span class="lfm-track" id="lfm-track">loading&hellip;</span>
-                                        <span class="lfm-live-dot" id="lfm-eq"></span>
-                                    </div>
-                                    <div class="lfm-artist" id="lfm-artist"></div>
-                                    <div class="lfm-status" id="lfm-status"></div>
-                                </div>
-                            </div>
-
-                            <div class="section-label">recently played</div>
-                            <div id="recentList"></div>
-
-                            <div class="section-label" style="margin-top:22px;">this week's rotation</div>
-                            <div class="top-artists-row" id="topArtists"></div>
-                        </div>
-                    </div>
+                                            </div>
 
                 </div>
             </div>
@@ -1694,10 +1679,8 @@ button,a{ touch-action:manipulation; }
 
 <script>
 /* CONFIG */
-const LFM_KEY  = '84e191b366d86d98c1db2a74b5b39ef4';
-const LFM_USER = 'Ashy-geek';
 const ANILIST_USERNAME = 'Klxxy';
-const LFM_DEFAULT_ART = 'https://lastfm.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png';
+const DEFAULT_ART = 'pfp.jpg';
 const MY_TIMEZONE = 'Europe/Helsinki';
 const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -2147,6 +2130,31 @@ function setPill(status){
     if (pillText) pillText.textContent = meta.label;
 }
 
+/* PROFILE CARD ACTIVITY */
+function renderProfileActivity(d, acts){
+    const box = document.getElementById('pcActivity');
+    if (!box) return;
+    let icon = 'fas fa-circle-play', label = '', title = '', detail = '';
+    const music = acts.find(a => a.type === 2);
+    const game  = acts.find(a => a.type === 0);
+    if (d.listening_to_spotify && d.spotify){
+        icon = 'fab fa-spotify'; label = 'listening on spotify';
+        title = d.spotify.song || ''; detail = d.spotify.artist || '';
+    } else if (music){
+        icon = 'fas fa-headphones'; label = 'listening on ' + (music.name || 'music');
+        title = music.details || music.name || ''; detail = music.state || '';
+    } else if (game){
+        icon = 'fas fa-gamepad'; label = 'playing';
+        title = game.name || ''; detail = game.details || game.state || '';
+    }
+    if (!title){ box.hidden = true; return; }
+    document.getElementById('pcActIcon').className = icon;
+    document.getElementById('pcActLabel').textContent = label;
+    document.getElementById('pcActTitle').textContent = title;
+    document.getElementById('pcActDetail').textContent = detail;
+    box.hidden = false;
+}
+
 function renderPresence(d){
     currentPresence = d;
     const status = d.discord_status || 'offline';
@@ -2234,6 +2242,8 @@ function renderPresence(d){
 
     const quietEl = document.getElementById('stQuiet');
     if (quietEl) quietEl.hidden = !!(d.listening_to_spotify && d.spotify) || !!act;
+
+    renderProfileActivity(d, activities);
 
     /* LAST ONLINE */
     const lastOnlineEl = document.getElementById('stHeroLastOnline');
@@ -2562,8 +2572,8 @@ window.addEventListener('resize', resizeViz);
     function setTrackUI(t){
         titleEl.textContent = t.title || 'Untitled';
         artistEl.textContent = t.artist || '';
-        coverEl.onerror = () => { coverEl.onerror = null; coverEl.src = LFM_DEFAULT_ART; };
-        coverEl.src = t.cover ? `covers/${t.cover}` : LFM_DEFAULT_ART;
+        coverEl.onerror = () => { coverEl.onerror = null; coverEl.src = DEFAULT_ART; };
+        coverEl.src = t.cover ? `covers/${t.cover}` : DEFAULT_ART;
         if (window.__lyricsSetTrack) window.__lyricsSetTrack(t);
     }
     function setTimeUI(pct, current){
@@ -2790,110 +2800,6 @@ function escapeHtml(str){
     const div = document.createElement('div');
     div.textContent = str == null ? '' : String(str);
     return div.innerHTML;
-}
-
-async function fetchNowPlaying(){
-    try{
-        const res = await fetch(`https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=${LFM_USER}&api_key=${LFM_KEY}&format=json&limit=1`);
-        const data = await res.json();
-        const track = data?.recenttracks?.track?.[0];
-        if (!track) throw new Error('no track');
-        const isLive = track['@attr']?.nowplaying === 'true';
-        const name = track.name || 'Unknown Track';
-        const artist = track.artist?.['#text'] || 'Unknown Artist';
-        const art = (track.image?.find(i => i.size === 'large')?.['#text'] || '').trim() || LFM_DEFAULT_ART;
-        document.getElementById('lfm-track').textContent = name;
-        document.getElementById('lfm-artist').textContent = artist;
-        document.getElementById('lfm-art').src = art;
-        document.getElementById('lfm-status').textContent = isLive ? 'live scrobbling' : 'offline \u00b7 last played';
-        document.getElementById('lfm-eq').classList.toggle('active', isLive);
-        /* Update Now Playing Banner */
-        const banner = document.getElementById('nowPlayingBanner');
-        const titleEl = document.getElementById('nowPlayingTitle');
-        const artistEl = document.getElementById('nowPlayingArtist');
-        const coverEl = document.getElementById('nowPlayingCover');
-        if (isLive && banner){
-            banner.style.display = 'flex';
-            titleEl.textContent = name;
-            artistEl.textContent = artist;
-            coverEl.src = art;
-        } else if (banner){
-            banner.style.display = 'none';
-        }
-    }catch(err){
-        document.getElementById('lfm-track').textContent = 'connection lost';
-        document.getElementById('lfm-artist').textContent = '';
-        document.getElementById('lfm-status').textContent = 'couldn\u2019t reach last.fm';
-        const banner = document.getElementById('nowPlayingBanner');
-        if (banner) banner.style.display = 'none';
-    }
-}
-async function fetchRecent(){
-    const list = document.getElementById('recentList');
-    if (!list) return;
-    try{
-        const res = await fetch(`https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=${LFM_USER}&api_key=${LFM_KEY}&format=json&limit=8`);
-        const data = await res.json();
-        const tracks = (data?.recenttracks?.track || []).filter(t => t['@attr']?.nowplaying !== 'true');
-        if (!tracks.length){ list.innerHTML = '<p style="font-size:12px;color:var(--ink-faint);">nothing scrobbled recently.</p>'; return; }
-        list.innerHTML = tracks.map(t => {
-            const art = (t.image?.find(i => i.size === 'medium')?.['#text'] || '').trim() || LFM_DEFAULT_ART;
-            const when = t.date?.uts ? timeAgo(t.date.uts) : '';
-            return `<div class="recent-row">
-                <img class="recent-art" src="${art}" alt="" loading="lazy">
-                <div class="recent-text">
-                    <div class="recent-track">${escapeHtml(t.name || 'Unknown')}</div>
-                    <div class="recent-artist">${escapeHtml(t.artist?.['#text'] || 'Unknown Artist')}</div>
-                </div>
-                <div class="recent-time">${when}</div>
-            </div>`;
-        }).join('');
-    }catch(err){
-        list.innerHTML = '<p style="font-size:12px;color:var(--ink-faint);">couldn\u2019t load recent tracks.</p>';
-    }
-}
-async function fetchTopArtists(){
-    const wrap = document.getElementById('topArtists');
-    if (!wrap) return;
-    try{
-        const res = await fetch(`https://ws.audioscrobbler.com/2.0/?method=user.gettopartists&user=${LFM_USER}&api_key=${LFM_KEY}&format=json&period=7day&limit=6`);
-        const data = await res.json();
-        const artists = data?.topartists?.artist || [];
-        if (!artists.length){ wrap.innerHTML = '<p style="font-size:12px;color:var(--ink-faint);">not enough scrobbles yet this week.</p>'; return; }
-        wrap.innerHTML = artists.map((a, i) => `<span class="artist-chip"><span class="rank">#${i+1}</span> ${escapeHtml(a.name)}</span>`).join('');
-    }catch(err){
-        wrap.innerHTML = '<p style="font-size:12px;color:var(--ink-faint);">couldn\u2019t load this week\u2019s rotation.</p>';
-    }
-}
-fetchNowPlaying(); fetchRecent(); fetchTopArtists(); fetchLfmStats();
-setInterval(fetchNowPlaying, 30000);
-setInterval(fetchRecent, 60000);
-
-async function fetchLfmStats(){
-    const ids = ['lfmStatScrobbles','lfmStatArtists','lfmStatMonth','lfmStatYear'];
-    try{
-        const infoRes = await fetch(`https://ws.audioscrobbler.com/2.0/?method=user.getinfo&user=${LFM_USER}&api_key=${LFM_KEY}&format=json`);
-        const info = await infoRes.json();
-        const u = info?.user;
-        if (u){
-            document.getElementById('lfmStatScrobbles').textContent = Number(u.playcount || 0).toLocaleString();
-            document.getElementById('lfmStatArtists').textContent = Number(u.artist_count || 0).toLocaleString();
-        }
-        const now = new Date();
-        const monthStart = Math.floor(new Date(now.getFullYear(), now.getMonth(), 1).getTime() / 1000);
-        const yearStart = Math.floor(new Date(now.getFullYear(), 0, 1).getTime() / 1000);
-        const nowUts = Math.floor(Date.now() / 1000);
-        const [monthRes, yearRes] = await Promise.all([
-            fetch(`https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=${LFM_USER}&api_key=${LFM_KEY}&format=json&from=${monthStart}&to=${nowUts}&limit=1`),
-            fetch(`https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=${LFM_USER}&api_key=${LFM_KEY}&format=json&from=${yearStart}&to=${nowUts}&limit=1`)
-        ]);
-        const monthData = await monthRes.json();
-        const yearData = await yearRes.json();
-        document.getElementById('lfmStatMonth').textContent = Number(monthData?.recenttracks?.['@attr']?.total || 0).toLocaleString();
-        document.getElementById('lfmStatYear').textContent = Number(yearData?.recenttracks?.['@attr']?.total || 0).toLocaleString();
-    }catch(err){
-        ids.forEach(id => { const el = document.getElementById(id); if (el) el.textContent = '\u2014'; });
-    }
 }
 
 /* ANILIST */
