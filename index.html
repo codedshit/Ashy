@@ -558,11 +558,11 @@ body.has-bg-video #bg-tint{ background:rgba(6,6,7,.6); }
 .dc-avatar{ width:100%; height:100%; border-radius:50%; object-fit:cover; display:block; background:#0a0a0c; }
 .dc-avatar-wrap .st-hero-dot{ width:20px; height:20px; right:2px; bottom:2px; border-width:4px; border-color:#000; }
 .dc-badges{
-    display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap;
+    display:flex; align-items:center; justify-content:flex-end; flex-wrap:nowrap;
     gap:6px; max-width:calc(100% - 118px); padding-bottom:8px;
 }
 .dc-badges img{
-    width:27px; height:27px; object-fit:contain; display:block;
+    flex:0 0 27px; width:27px; height:27px; object-fit:contain; display:block;
     filter:drop-shadow(0 3px 6px rgba(0,0,0,.55));
 }
 .dc-identity{ position:relative; z-index:2; margin-top:13px; }
@@ -650,7 +650,7 @@ body.has-bg-video #bg-tint{ background:rgba(6,6,7,.6); }
     .dc-body{ margin-top:-42px; padding:0 16px 20px; background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.18) 24%,#000 42px,#000 58%,#001C8F 100%); }
     .dc-avatar-wrap{ width:88px; height:88px; }
     .dc-badges{ max-width:calc(100% - 102px); gap:5px; }
-    .dc-badges img{ width:24px; height:24px; }
+    .dc-badges img{ flex-basis:24px; width:24px; height:24px; }
     .dc-info-item{ gap:10px; }
     .srv-body{ padding:0 16px 20px; }
     .srv-join{ margin-left:0; }
@@ -1486,10 +1486,6 @@ button,a{ touch-action:manipulation; }
                                         <span class="st-hero-dot offline" id="stHeroDot" title="Discord status"></span>
                                     </div>
                                     <div class="dc-badges" id="dcBadges" aria-label="Discord badges">
-                                        <img src="assets/universalist.svg" alt="Universalist" title="Universalist">
-                                        <img src="assets/eternal.svg" alt="Eternal" title="Eternal">
-                                        <img src="assets/phenomenon.svg" alt="Phenomenon" title="Phenomenon">
-                                        <img src="assets/primordial.svg" alt="Primordial" title="Primordial">
                                         <img src="assets/legend.png" alt="Legend" title="Legend">
                                         <img src="assets/discord-boost-9.svg" alt="Discord Nitro Boost" title="Discord Nitro Boost">
                                         <img src="assets/opal.svg" alt="Opal" title="Opal">
