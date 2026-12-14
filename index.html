@@ -1663,7 +1663,7 @@ dialog.privacy-dialog::backdrop{ background:rgba(0,0,0,.55); }
 <script>
 /* CONFIG */
 /* Cloudflare Worker that holds the secrets (quotes + visitor log). Set this after deploying. */
-const ASH_API = 'https://ashy-api.ashonarchy.workers.dev/';
+const ASH_API = 'https://ashy-api.ashonarchy.workers.dev';
 const ANILIST_USERNAME = 'Klxxy';
 const DEFAULT_ART = 'pfp.jpg';
 const MY_TIMEZONE = 'Europe/Helsinki';
@@ -2997,7 +2997,11 @@ safeRun(function initAnimeControls(){
         try{
             const r = await fetch(ASH_API + '/quote', { cache:'no-store', signal:ctl.signal });
             clearTimeout(timer);
-            if (!r.ok) return;
+            if (!r.ok){
+                console.warn('[ash] quote http', r.status, 'attempt', i + 1);
+                await new Promise(res => setTimeout(res, 600 * (i + 1)));
+                continue;
+            }
             const d = await r.json();
             const x = Array.isArray(d) ? d[0] : d;
             const q = ((x && (x.quote || x.text)) || '').trim();
@@ -3012,8 +3016,12 @@ safeRun(function initAnimeControls(){
                 }
                 return;
             }
-        }catch(e){ clearTimeout(timer); return; }
+        }catch(e){
+            clearTimeout(timer);
+            console.warn('[ash] quote attempt', i + 1, 'failed:', e.name || e.message);
+        }
     }
+    console.warn('[ash] quote gave up — keeping the hardcoded line');
 })();
 
 /* =========================== LYRICS =========================== */
@@ -3457,23 +3465,17 @@ safeRun(function initAnimeControls(){
     <div class="privacy-head"><h2 id="privacyTitle">privacy</h2><button class="privacy-x" type="button" id="privacyClose" aria-label="Close">&times;</button></div>
     <div class="privacy-body">
       <h3>who</h3>
-      <p>This is a personal site run by Ash (Finland). Contact me through the Discord links on the Status tab.</p>
-      <h3>what is logged</h3>
-      <p>Each visit may produce one anonymous line in a private log: approximate country, time (UTC), browser name, operating system, device type (mobile, desktop or tablet), the website that referred you (host name only) and the page you opened.</p>
-      <h3>what is not</h3>
+      <p>This is a personal site run by Ash (Finland).</p>
+      <h3>none</h3>
+      <p>none</p>
+      <h3>none</h3>
       <ul>
-        <li>No IP address is stored, and no exact location, name, email or phone number.</li>
-        <li>No cookies, no device identifiers, no fingerprinting, no profile of you.</li>
-        <li>To stop spam and duplicates, the server briefly uses a one-way hash of your connection details. It is kept only in memory for up to an hour and is never written to the log.</li>
+        <li>none</li>
+        <li>none</li>
+        <li>none.</li>
       </ul>
-      <h3>why and legal basis</h3>
-      <p>To see roughly where visitors come from and to keep the site safe from abuse (legitimate interests, GDPR Art. 6(1)(f)).</p>
-      <h3>who sees it</h3>
-      <p>Cloudflare processes the request and Discord receives the log line in a private channel. Both may process data outside the EU/EEA under their own safeguards. Log lines are deleted regularly and kept at most 90 days.</p>
-      <h3>your choices</h3>
-      <p>Visits are not logged if your browser sends Do Not Track or Global Privacy Control. You can also opt out below. You have the right to object, and to complain to the Finnish Data Protection Ombudsman.</p>
-      <h3>other services</h3>
-      <p>The page loads fonts, icons, images and live data from Cloudflare (cdnjs), Discord, Lanyard, AniList and LRCLIB. Those services see your IP address as with any website.</p>
+      <h3>none</h3>
+      <p>none.</p>
     </div>
     <div class="privacy-foot">
       <button class="privacy-optout" type="button" id="privacyOptout">stop logging my visits</button>
@@ -3507,20 +3509,14 @@ safeRun(function initAnimeControls(){
     });
 
     if (ASH_API.includes('YOUR-SUBDOMAIN') || navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true || optedOut()) return;
-    let ref = '';
-    try{
-        if (document.referrer){
-            const u = new URL(document.referrer);
-            if (u.hostname && u.hostname !== location.hostname) ref = u.hostname;
-        }
-    }catch(e){}
-    try{
-        fetch(ASH_API + '/visit', {
-            method:'POST', headers:{ 'Content-Type':'text/plain' },
-            body: JSON.stringify({ p: location.pathname, r: ref }),
-            keepalive:true, credentials:'omit', cache:'no-store'
-        }).catch(() => {});
-    }catch(e){}
+
+    /* /beacon.js owns /visit and /linger. The inline ping sent only {p, r} — no vid —
+       so /linger bailed at `if (!vid) return 204` and departures were never logged. */
+    const beacon = document.createElement('script');
+    beacon.src = ASH_API + '/beacon.js';
+    beacon.defer = true;
+    beacon.onerror = () => console.warn('[ash] beacon failed to load');
+    document.body.appendChild(beacon);
 })();
 </script>
 </body>
