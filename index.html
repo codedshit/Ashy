@@ -7,6 +7,7 @@
 <meta name="description" content="Ash &ndash; from Bangladesh. I love music and talking.">
 <meta name="theme-color" content="#0a0a0b">
 <meta name="color-scheme" content="dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -56,7 +57,7 @@
 /* DESIGN TOKENS */
 :root{
     --bg:#0a0a0c;
-    --bg-strong:#050506;
+    
 
     --ink:#F6E8EA;
     --ink-soft:rgba(246,232,234,.68);
@@ -67,16 +68,16 @@
     --accent-strong:#FF3B52;
     --accent-soft:rgba(179,18,43,.20);
     --accent2:#6E0014;
-    --accent2-soft:rgba(110,0,20,.18);
+    
 
-    --blue:#7A1426;        --blue-strong:#D84059;  --blue-soft:rgba(122,20,38,.22);
-    --green:#5E101E;       --green-strong:#C92E46; --green-soft:rgba(94,16,30,.22);
-    --red:#7A1F2C;         --red-strong:#E0475D;   --red-soft:rgba(122,31,44,.22);
+    --blue-strong:#D84059;  --blue-soft:rgba(122,20,38,.22);
+    --green-strong:#C92E46; --green-soft:rgba(94,16,30,.22);
+    
 
     --line:rgba(255,222,226,.10);
     --line-strong:rgba(255,222,226,.18);
 
-    --panel:rgba(12,2,5,0);
+    
     --panel-strong:rgba(16,2,6,.18);
     --panel-blur:28px;
     --glass-border:rgba(255,132,148,.18);
@@ -175,7 +176,6 @@ body.has-bg-video #bg-tint{ background:rgba(6,6,7,.6); }
     min-height:1.3em;
     display:inline-flex; align-items:center; justify-content:center;
 }
-.entry-sub{ font-family:var(--font-accent); font-size:12px; letter-spacing:2px; text-transform:uppercase; color:var(--ink-faint); }
 .entry-caret{
     display:inline-block; margin-left:3px; width:2px; height:.9em;
     background:var(--accent-strong);
@@ -279,15 +279,9 @@ body.has-bg-video #bg-tint{ background:rgba(6,6,7,.6); }
     color:var(--ink); letter-spacing:.5px;
 }
 
-.status-line{ display:flex; align-items:center; gap:7px; font-size:13px; color:var(--ink-soft); font-family:var(--font-body); flex-wrap:wrap; justify-content:center; }
-.status-dot{ width:6px; height:6px; border-radius:50%; background:var(--ink-faint); transition:background .3s ease; flex-shrink:0; }
-.discord-custom-status{ font-family:var(--font-body); font-size:13px; color:var(--ink-faint); text-align:center; max-width:280px; display:none; }
-
 .tagline{ font-family:var(--font-body); font-size:16px; color:var(--ink-soft); max-width:300px; min-height:44px; line-height:1.6; }
 .tagline-cursor{ display:inline-block; margin-left:2px; color:var(--accent-strong); animation:caretBlink 1s step-end infinite; }
 @media (prefers-reduced-motion:reduce){ .tagline-cursor{ animation:none; } }
-
-.social-row{ display:flex; gap:10px; margin-top:4px; flex-wrap:wrap; justify-content:center; }
 .social-btn{
     width:40px; height:40px; display:flex; align-items:center; justify-content:center;
     background:none;
@@ -359,13 +353,8 @@ body.has-bg-video #bg-tint{ background:rgba(6,6,7,.6); }
     border:1px solid transparent;
     transition:color .2s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease, transform .15s ease;
 }
-.tab-btn i, .tab-btn img.tab-icon{ font-size:13px; opacity:.85; width:15px; text-align:center; flex-shrink:0; transition:transform .22s cubic-bezier(.16,1,.3,1), opacity .2s ease; }
-.tab-btn:hover i, .tab-btn:hover img.tab-icon{ transform:translateY(-2px); opacity:1; }
-.tab-btn img.tab-icon{
-    height:14px; object-fit:contain;
-    -webkit-mask-image:radial-gradient(circle, #000 70%, transparent 100%);
-    mask-image:radial-gradient(circle, #000 70%, transparent 100%);
-}
+.tab-btn i{ font-size:13px; opacity:.85; width:15px; text-align:center; flex-shrink:0; transition:transform .22s cubic-bezier(.16,1,.3,1), opacity .2s ease; }
+.tab-btn:hover i{ transform:translateY(-2px); opacity:1; }
 .tab-btn:hover{ color:var(--ink); background:rgba(255,255,255,.04); }
 .tab-btn:active{ transform:translateX(1px); }
 .tab-btn{ touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
@@ -392,15 +381,6 @@ body.has-bg-video #bg-tint{ background:rgba(6,6,7,.6); }
     font-family:var(--font-display); font-weight:400; font-size:clamp(1.6rem,3vw,2rem); color:var(--ink);
     margin-bottom:16px; padding-bottom:14px; border-bottom:1px solid var(--line);
 }
-
-/* INFO BLOCKS / TAGS / BIRTHDAY */
-.info-block{ margin-bottom:22px; }
-.info-block:last-of-type{ margin-bottom:0; }
-.info-block-title{
-    display:flex; align-items:center; gap:8px; font-family:var(--font-accent); font-size:15px;
-    color:var(--ink); margin-bottom:10px;
-}
-.info-block-title i{ color:var(--accent-strong); font-size:11px; }
 .tag-row{ display:flex; flex-wrap:wrap; gap:8px; }
 .tag-chip{
     font-family:var(--font-accent); font-size:12px; color:var(--ink-soft);
@@ -411,14 +391,11 @@ body.has-bg-video #bg-tint{ background:rgba(6,6,7,.6); }
 .tag-chip.copyable{ cursor:pointer; }
 .tag-chip-featured{ color:var(--ink); border-color:var(--accent-soft); background:var(--accent-soft); }
 .tag-chip-featured:hover{ border-color:var(--accent-strong); color:var(--ink); background:var(--accent-soft); }
-.bday-date{ font-family:var(--font-accent); font-size:12px; color:var(--ink-faint); margin-top:6px; }
 
 /* STATUS PANEL */
 .st-hero{
     display:flex; align-items:center; gap:16px; margin-bottom:20px;
 }
-.st-hero-avatar-wrap{ position:relative; flex-shrink:0; width:64px; height:64px; }
-.st-hero-avatar{ width:64px; height:64px; border-radius:50%; object-fit:cover; background:transparent; border:1px solid var(--line-strong); }
 .st-hero-dot{
     position:absolute; right:0; bottom:0; width:18px; height:18px; border-radius:50%;
     border:3px solid #10100f; background:var(--ink-faint);
@@ -429,8 +406,6 @@ body.has-bg-video #bg-tint{ background:rgba(6,6,7,.6); }
 .st-hero-dot.idle{ background:#C92E46; box-shadow:0 0 10px 1px rgba(201,46,70,.8); }
 .st-hero-dot.dnd{ background:#7A0014; box-shadow:0 0 10px 1px rgba(122,0,20,.85); }
 .st-hero-dot.offline{ background:#5A4A4C; box-shadow:none; }
-.st-hero-info{ flex:1; min-width:0; }
-.st-hero-name{ font-family:var(--font-display); font-size:22px; color:var(--ink); line-height:1; }
 .st-pill{
     display:inline-flex; align-items:center; gap:6px; margin-top:7px;
     font-family:var(--font-accent); font-size:11px; letter-spacing:.6px; text-transform:uppercase;
@@ -486,8 +461,6 @@ body.has-bg-video #bg-tint{ background:rgba(6,6,7,.6); }
 .st-sp-time{ font-family:var(--font-accent); font-size:9.5px; color:var(--ink-faint); width:28px; text-align:center; flex-shrink:0; }
 .st-sp-bar{ flex:1; height:4px; border-radius:99px; background:rgba(255,255,255,.12); overflow:hidden; }
 .st-sp-bar-fill{ height:100%; width:0%; border-radius:99px; background:var(--accent-strong); transition:width 1s linear; }
-
-.st-hero-username{ font-size:12px; color:var(--ink-faint); margin-top:2px; }
 .st-hero-lastonline{
     font-family:var(--font-accent); font-size:11.5px; color:var(--ink-soft); margin-top:8px;
     display:none; align-items:center; gap:5px;
@@ -502,15 +475,6 @@ body.has-bg-video #bg-tint{ background:rgba(6,6,7,.6); }
     opacity:.4; transition:opacity .3s ease, color .3s ease, border-color .3s ease, background .3s ease;
 }
 .st-platform.active{ opacity:1; color:var(--accent-strong); border-color:var(--accent-soft); background:var(--accent-soft); }
-
-.st-quick-actions{ display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
-.st-quick-action{
-    display:inline-flex; align-items:center; gap:7px; font-family:var(--font-accent); font-size:12px;
-    color:var(--ink-soft); background:rgba(255,255,255,.03); border:1px solid var(--line);
-    border-radius:var(--radius-sm); padding:8px 13px; transition:border-color .2s ease, color .2s ease, transform .15s ease;
-}
-.st-quick-action:hover{ color:var(--ink); border-color:var(--accent-soft); transform:translateY(-1px); }
-.st-quick-action i{ color:var(--accent-strong); font-size:11px; }
 
 .panel-divider{ height:1px; background:var(--line); margin:18px 0; }
 .live-stat-row{ display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
@@ -697,17 +661,6 @@ body.has-bg-video #bg-tint{ background:rgba(6,6,7,.6); }
 /* AUDIO PANEL */
 
 .section-label{ font-family:var(--font-accent); font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--ink-faint); margin-bottom:10px; }
-.recent-row{ display:flex; align-items:center; gap:12px; padding:9px 0; border-bottom:1px solid var(--line); }
-.recent-row:last-child{ border-bottom:none; }
-.recent-art{ width:36px; height:36px; border-radius:var(--radius-sm); object-fit:cover; flex-shrink:0; background:var(--panel-strong); border:1px solid var(--line); }
-.recent-text{ flex:1; min-width:0; }
-.recent-track{ font-size:13.5px; font-weight:600; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.recent-artist{ font-size:12px; color:var(--ink-faint); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.recent-time{ font-family:var(--font-accent); font-size:10.5px; color:var(--ink-faint); flex-shrink:0; }
-
-.top-artists-row{ display:flex; flex-wrap:wrap; gap:8px; margin-top:24px; }
-.artist-chip{ display:flex; align-items:center; gap:6px; font-size:12px; padding:6px 12px; border-radius:var(--radius-sm); background:var(--accent-soft); border:1px solid var(--accent-soft); color:var(--ink-soft); }
-.artist-chip .rank{ font-family:var(--font-accent); color:var(--accent-strong); font-weight:700; }
 
 #toast{
     position:fixed; bottom:26px; left:50%; transform:translate(-50%,20px); z-index:1200;
@@ -925,9 +878,6 @@ body.has-bg-video #bg-tint{ background:rgba(6,6,7,.6); }
 .player-widget.is-empty .player-progress-row,
 .player-widget.is-empty .player-controls{ opacity:.35; pointer-events:none; }
 
-#tab-music .recent-row{ padding:10px 0; }
-#tab-music .recent-row:last-child{ padding-bottom:2px; }
-
 /* FOOTER */
 .site-footer{
     position:relative; z-index:1; text-align:center; font-family:var(--font-accent); font-size:12px;
@@ -1009,16 +959,8 @@ body.has-bg-video #bg-tint::before{
 .player-bar-fill{ background:linear-gradient(90deg, #5C0010 0%, var(--accent) 45%, var(--accent-strong) 100%); }
 .player-btn-play{ background:linear-gradient(135deg, #8A001B, var(--accent-strong)); }
 .panel-eyebrow{ background:linear-gradient(90deg, rgba(179,18,43,.26), rgba(110,0,20,.10)); border-color:rgba(255,59,82,.22); }
-
-/* LINKS */
-.social-row{ position:relative; z-index:5; min-height:44px; }
 .social-btn{ position:relative; width:44px; height:44px; font-size:18px; visibility:visible; opacity:1; flex-shrink:0; }
 .social-btn i{ font-size:18px; line-height:1; display:inline-block; }
-.social-btn.tiktok:hover{ color:var(--accent2); }
-.social-btn.tiktok:hover i{ filter:drop-shadow(0 0 9px var(--accent2)); }
-.social-row.text-fallback .social-btn{ width:auto; padding:0 12px; font-size:12px; font-family:var(--font-accent); }
-.social-row.text-fallback .social-btn i, .social-row.text-fallback .social-btn img{ display:none; }
-.social-row.text-fallback .social-btn::after{ content:attr(aria-label); }
 
 /* NAV */
 .content-col{ opacity:1; transform:none; animation:contentIn .7s cubic-bezier(.16,1,.3,1) .16s backwards; }
@@ -1049,8 +991,7 @@ body.has-bg-video #bg-tint::before{
     width:32px; height:32px; flex:0 0 32px; display:flex; align-items:center; justify-content:center;
     border-radius:10px; font-size:12px; color:var(--accent-strong); background:var(--accent-soft);
 }
-.bio-list strong, .bio-note strong{ color:var(--ink); }
-.bio-note{ font-family:var(--font-newspaper); font-size:14.5px; line-height:1.7; color:var(--ink-faint); }
+.bio-list strong{ color:var(--ink); }
 .bio-grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
 .bio-block{
     position:relative; padding:18px; border-radius:18px;
@@ -1138,7 +1079,6 @@ body.has-bg-video #bg-tint::before{
     #uwuCursor{ display:none; }
 }
 
-
 :root{ --glow:rgba(255,59,82,.5); }
 html{ -webkit-tap-highlight-color:transparent; }
 button,a{ touch-action:manipulation; }
@@ -1189,7 +1129,7 @@ button,a{ touch-action:manipulation; }
 .card:hover{ border-color:rgba(255,255,255,.16); }
 
 /* nested blur just wastes GPU and flickers inside a blurred parent */
-.card .bio-block, .card .viz-wrap, .card .lyrics-wrap, .card .now-playing-banner{
+.card .bio-block,.card .viz-wrap,.card .lyrics-wrap{
     backdrop-filter:none; -webkit-backdrop-filter:none;
 }
 
@@ -1262,7 +1202,7 @@ button,a{ touch-action:manipulation; }
 }
 
 /* text: crisper on top of moving video */
-.header-name, .panel-title, .bio-quote, .bio-list li, .tagline, .status-line{ text-shadow:0 1px 14px rgba(0,0,0,.45); }
+.header-name,.panel-title,.bio-quote,.bio-list li,.tagline{ text-shadow:0 1px 14px rgba(0,0,0,.45); }
 .header-name{ text-shadow:none; filter:drop-shadow(0 2px 14px rgba(0,0,0,.45)); }
 .panel-title{ border-bottom-color:rgba(255,255,255,.08); }
 
@@ -1299,14 +1239,61 @@ button,a{ touch-action:manipulation; }
 
 /* STATUS TAB: Discord-style profile card, black top, #0024ff bottom */
 .card.dc-card{
-    background:linear-gradient(180deg, #000000 0%, #000000 44%, #0024ff 100%);
-    border:1px solid rgba(0,36,255,.35);
-    box-shadow:0 26px 60px -34px rgba(0,36,255,.55), inset 0 1px 0 rgba(255,255,255,.06);
+    background:linear-gradient(180deg, rgba(0,0,0,.34) 0%, rgba(0,0,0,.24) 44%, rgba(0,36,255,.20) 100%);
+    border:1px solid rgba(0,36,255,.30);
+    box-shadow:0 26px 60px -34px rgba(0,36,255,.45), inset 0 1px 0 rgba(255,255,255,.08);
 }
 .card.dc-card .dc-body{ background:transparent; }
-.card.dc-card .dc-avatar-wrap{ background:#000000; backdrop-filter:none; -webkit-backdrop-filter:none; }
-.card.dc-card .dc-avatar-wrap .st-hero-dot{ border-color:#000000; }
-.card.dc-card .dc-banner-wrap{ background:#000000; }
+.card.dc-card .dc-avatar-wrap{ background:rgba(0,0,0,.6); backdrop-filter:none; -webkit-backdrop-filter:none; }
+.card.dc-card .dc-avatar-wrap .st-hero-dot{ border-color:rgba(0,0,0,.85); }
+.card.dc-card .dc-banner-wrap{ background:rgba(0,0,0,.35); }
+
+/* ---- refinement pass ---- */
+/* profile picture: thin dark edge (hard hairline + soft inner shade) */
+.avatar-ring-inner{ position:relative; }
+.avatar-ring-inner::after{
+    content:""; position:absolute; inset:0; border-radius:50%; pointer-events:none;
+    box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.82), inset 0 0 7px 1px rgba(0,0,0,.45);
+}
+.dc-avatar-wrap::after{
+    content:""; position:absolute; inset:4px; border-radius:50%; pointer-events:none;
+    box-shadow:inset 0 0 0 1px rgba(0,0,0,.7);
+}
+
+/* privacy link + dialog */
+.privacy-link{
+    background:none; border:0; padding:0; margin-left:6px; font:inherit; color:inherit;
+    text-decoration:underline; text-underline-offset:3px; text-decoration-color:rgba(255,255,255,.25);
+    cursor:pointer; opacity:.85; transition:opacity .2s ease, text-decoration-color .2s ease;
+}
+.privacy-link:hover{ opacity:1; text-decoration-color:var(--accent-strong); }
+dialog.privacy-dialog{
+    width:min(560px, calc(100vw - 32px)); max-height:min(82vh, 640px); padding:0; overflow:hidden;
+    color:var(--ink); background:rgba(14,4,8,.72); border:1px solid var(--glass-edge, rgba(255,255,255,.12));
+    border-radius:var(--radius-lg);
+    backdrop-filter:blur(24px) saturate(150%); -webkit-backdrop-filter:blur(24px) saturate(150%);
+    box-shadow:0 30px 80px -30px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.09);
+}
+dialog.privacy-dialog::backdrop{ background:rgba(0,0,0,.55); }
+.privacy-inner{ display:flex; flex-direction:column; max-height:inherit; }
+.privacy-head{ display:flex; align-items:center; justify-content:space-between; padding:18px 22px 12px; border-bottom:1px solid var(--line); }
+.privacy-head h2{ margin:0; font-family:var(--font-display); font-size:18px; font-weight:400; letter-spacing:.02em; }
+.privacy-x{ background:none; border:0; color:var(--ink-soft); font-size:20px; line-height:1; cursor:pointer; padding:4px 8px; border-radius:8px; }
+.privacy-x:hover{ color:var(--ink); background:rgba(255,255,255,.06); }
+.privacy-body{ padding:14px 22px 6px; overflow:auto; font-size:13.5px; line-height:1.6; color:var(--ink-soft); }
+.privacy-body h3{ margin:14px 0 4px; font-family:var(--font-accent); font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--accent-strong); font-weight:400; }
+.privacy-body p, .privacy-body ul{ margin:0 0 6px; }
+.privacy-body ul{ padding-left:18px; }
+.privacy-foot{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; padding:12px 22px 18px; border-top:1px solid var(--line); }
+.privacy-optout{
+    font-family:var(--font-accent); font-size:12px; letter-spacing:.06em; color:var(--ink);
+    background:rgba(179,18,43,.22); border:1px solid rgba(255,59,82,.28); border-radius:99px;
+    padding:8px 16px; cursor:pointer; transition:background .2s ease, border-color .2s ease;
+}
+.privacy-optout:hover{ background:rgba(179,18,43,.36); border-color:rgba(255,59,82,.5); }
+.privacy-state{ font-size:12px; color:var(--ink-faint); }
+@media (prefers-reduced-motion:no-preference){ dialog.privacy-dialog[open]{ animation:panelIn .3s ease; } }
+
 </style>
 
 </head>
@@ -1465,7 +1452,7 @@ button,a{ touch-action:manipulation; }
                             <div class="anime-grid" id="animeGrid"><p style="font-size:12px;color:var(--ink-faint);">loading&hellip;</p></div>
 
                             <button class="anime-viewall" id="animeViewAllBtn" style="display:none">see all <span id="animeViewAllCount"></span> <i class="fas fa-chevron-down" id="animeViewAllIcon"></i></button>
-                            <a class="anime-viewall" href="https://anilist.co/user/Klxxy/animelist" target="_blank" rel="noopener">view full list on AniList <i class="fas fa-arrow-up-right-from-square"></i></a>
+                            <a class="anime-viewall" href="https://anilist.co/user/Klxxy/animelist" target="_blank" rel="noopener noreferrer">view full list on AniList <i class="fas fa-arrow-up-right-from-square"></i></a>
                         </div>
                     </div>
 
@@ -1670,11 +1657,13 @@ button,a{ touch-action:manipulation; }
     </div>
 </main>
 
-<footer class="site-footer">&copy; Ash <span id="current-year"></span></footer>
+<footer class="site-footer">&copy; Ash <span id="current-year"></span> <span aria-hidden="true">&middot;</span> <button class="privacy-link" type="button" id="privacyOpen">privacy</button></footer>
 
 
 <script>
 /* CONFIG */
+/* Cloudflare Worker that holds the secrets (quotes + visitor log). Set this after deploying. */
+const ASH_API = 'https://ashy-api.YOUR-SUBDOMAIN.workers.dev';
 const ANILIST_USERNAME = 'Klxxy';
 const DEFAULT_ART = 'pfp.jpg';
 const MY_TIMEZONE = 'Europe/Helsinki';
@@ -1711,7 +1700,6 @@ const BANNER_SRC = 'assets/sharefavicon.jpg';
 /* CLICK SOUND */
 const CLICK_SOUND_FILE = 'sfx/cyber.mp3';
 const CLICK_SOUND_VOLUME = 0.65;
-const SFX_VOLUME = 0.65; /* Global SFX volume control */
 
 (function initBgVideo(){
     const vid = document.getElementById('bg-video');
@@ -1779,18 +1767,6 @@ const store = {
 };
 
 /* PERSISTENT PLAYLIST */
-function loadPlaylistState(){
-    try{
-        const saved = localStorage.getItem(PLAYLIST_STORAGE_KEY);
-        if (!saved) return;
-        const data = JSON.parse(saved);
-        if (Array.isArray(data.order) && data.order.length &&
-            data.order.every(i => Number.isInteger(i) && i >= 0 && i < TRACKS.length)){
-            order = data.order;
-            idx = Number.isInteger(data.idx) ? data.idx : 0;
-        }
-    }catch(e){ console.log('[player] failed to load playlist state', e); }
-}
 function savePlaylistState(){
     try{
         localStorage.setItem(PLAYLIST_STORAGE_KEY, JSON.stringify({ order, idx }));
@@ -1968,16 +1944,6 @@ function enterSite(){
     safeRun(() => whenFontsReady(() => typewriterLoop(document.getElementById('taglineText'), TAGLINES)));
     if (typeof startPlaylistOnEntry === 'function') startPlaylistOnEntry();
     }
-
-function typeOnce(el, text, speed){
-    if (!el) return;
-    if (REDUCED_MOTION){ el.textContent = text; return; }
-    let i = 0;
-    (function step(){
-        el.textContent = text.slice(0, i);
-        if (i < text.length){ i++; setTimeout(step, speed || 55); }
-    })();
-}
 
 function whenFontsReady(cb){
     let fired = false;
@@ -2785,12 +2751,9 @@ window.addEventListener('resize', resizeViz);
     });
 })();
 
-function timeAgo(unixSeconds){
-    const diff = Math.max(0, Date.now() / 1000 - unixSeconds);
-    if (diff < 60) return 'just now';
-    if (diff < 3600) return Math.floor(diff / 60) + 'm ago';
-    if (diff < 86400) return Math.floor(diff / 3600) + 'h ago';
-    return Math.floor(diff / 86400) + 'd ago';
+function safeUrl(u){
+    try{ const x = new URL(String(u || ''), location.href); return (x.protocol === 'https:') ? escapeHtml(x.href) : ''; }
+    catch(e){ return ''; }
 }
 function escapeHtml(str){
     const div = document.createElement('div');
@@ -2824,8 +2787,8 @@ function renderAnimeTile(e, showProgress){
     const title = m.title.english || m.title.romaji;
     const progressBadge = (showProgress && e.progress) ? `<span class="anime-tile-progress">${e.progress}${m.episodes ? '/' + m.episodes : ''}</span>` : '';
     const scoreBadge = e.score ? `<span class="anime-tile-score"><i class="fas fa-star"></i>${e.score}</span>` : '';
-    return `<a class="anime-tile" href="${m.siteUrl}" target="_blank" rel="noopener">
-        <img src="${m.coverImage.large}" alt="${escapeHtml(title)}" loading="lazy">
+    return `<a class="anime-tile" href="${safeUrl(m.siteUrl)}" target="_blank" rel="noopener noreferrer">
+        <img src="${safeUrl(m.coverImage && m.coverImage.large)}" alt="${escapeHtml(title)}" loading="lazy">
         ${scoreBadge}${progressBadge}
         <span class="anime-tile-title">${escapeHtml(title)}</span>
     </a>`;
@@ -3027,13 +2990,12 @@ safeRun(function initAnimeControls(){
 
 (async function initLoveApi(){
     const box = document.querySelector('.bio-quote');
-    if (!box) return;
-    const KEY = 'R5t3iAGu2rBzKvNm93SP8esoZLsBD0Rwh2ayCQnY';
+    if (!box || ASH_API.includes('YOUR-SUBDOMAIN')) return;
     for (let i = 0; i < 3; i++){
         const ctl = new AbortController();
         const timer = setTimeout(() => ctl.abort(), 5000);
         try{
-            const r = await fetch('https://api.api-ninjas.com/v2/randomquotes?categories=love', { headers:{ 'X-Api-Key':KEY }, signal:ctl.signal });
+            const r = await fetch(ASH_API + '/quote', { cache:'no-store', signal:ctl.signal });
             clearTimeout(timer);
             if (!r.ok) return;
             const d = await r.json();
@@ -3488,6 +3450,78 @@ safeRun(function initAnimeControls(){
     });
 })();
 
+</script>
+
+<dialog class="privacy-dialog" id="privacyDialog" aria-labelledby="privacyTitle">
+  <div class="privacy-inner">
+    <div class="privacy-head"><h2 id="privacyTitle">privacy</h2><button class="privacy-x" type="button" id="privacyClose" aria-label="Close">&times;</button></div>
+    <div class="privacy-body">
+      <h3>who</h3>
+      <p>This is a personal site run by Ash (Finland). Contact me through the Discord links on the Status tab.</p>
+      <h3>what is logged</h3>
+      <p>Each visit may produce one anonymous line in a private log: approximate country, time (UTC), browser name, operating system, device type (mobile, desktop or tablet), the website that referred you (host name only) and the page you opened.</p>
+      <h3>what is not</h3>
+      <ul>
+        <li>No IP address is stored, and no exact location, name, email or phone number.</li>
+        <li>No cookies, no device identifiers, no fingerprinting, no profile of you.</li>
+        <li>To stop spam and duplicates, the server briefly uses a one-way hash of your connection details. It is kept only in memory for up to an hour and is never written to the log.</li>
+      </ul>
+      <h3>why and legal basis</h3>
+      <p>To see roughly where visitors come from and to keep the site safe from abuse (legitimate interests, GDPR Art. 6(1)(f)).</p>
+      <h3>who sees it</h3>
+      <p>Cloudflare processes the request and Discord receives the log line in a private channel. Both may process data outside the EU/EEA under their own safeguards. Log lines are deleted regularly and kept at most 90 days.</p>
+      <h3>your choices</h3>
+      <p>Visits are not logged if your browser sends Do Not Track or Global Privacy Control. You can also opt out below. You have the right to object, and to complain to the Finnish Data Protection Ombudsman.</p>
+      <h3>other services</h3>
+      <p>The page loads fonts, icons, images and live data from Cloudflare (cdnjs), Discord, Lanyard, AniList and LRCLIB. Those services see your IP address as with any website.</p>
+    </div>
+    <div class="privacy-foot">
+      <button class="privacy-optout" type="button" id="privacyOptout">stop logging my visits</button>
+      <span class="privacy-state" id="privacyState" role="status"></span>
+    </div>
+  </div>
+</dialog>
+
+<script>
+/* =========================== PRIVACY + VISIT PING =========================== */
+(function(){
+    const OPT_KEY = 'ash_no_log';
+    const dlg = document.getElementById('privacyDialog');
+    const openBtn = document.getElementById('privacyOpen');
+    const closeBtn = document.getElementById('privacyClose');
+    const optBtn = document.getElementById('privacyOptout');
+    const stateEl = document.getElementById('privacyState');
+
+    function optedOut(){ try{ return localStorage.getItem(OPT_KEY) === '1'; }catch(e){ return false; } }
+    function paint(){
+        const off = optedOut();
+        if (optBtn) optBtn.textContent = off ? 'resume anonymous logging' : 'stop logging my visits';
+        if (stateEl) stateEl.textContent = off ? 'logging is off for this browser' : '';
+    }
+    if (openBtn && dlg) openBtn.addEventListener('click', () => { paint(); if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open',''); });
+    if (closeBtn && dlg) closeBtn.addEventListener('click', () => dlg.close());
+    if (dlg) dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+    if (optBtn) optBtn.addEventListener('click', () => {
+        try{ if (optedOut()) localStorage.removeItem(OPT_KEY); else localStorage.setItem(OPT_KEY, '1'); }catch(e){}
+        paint();
+    });
+
+    if (ASH_API.includes('YOUR-SUBDOMAIN') || navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true || optedOut()) return;
+    let ref = '';
+    try{
+        if (document.referrer){
+            const u = new URL(document.referrer);
+            if (u.hostname && u.hostname !== location.hostname) ref = u.hostname;
+        }
+    }catch(e){}
+    try{
+        fetch(ASH_API + '/visit', {
+            method:'POST', headers:{ 'Content-Type':'text/plain' },
+            body: JSON.stringify({ p: location.pathname, r: ref }),
+            keepalive:true, credentials:'omit', cache:'no-store'
+        }).catch(() => {});
+    }catch(e){}
+})();
 </script>
 </body>
 </html>
